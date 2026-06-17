@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Books & Stationery - Study Kit</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Study Kit 🎓</a>
+      <ul class="nav-menu">
+        <li><a href="books.html" class="active">Books</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="login.html" class="login-btn">Log In</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <h1>📚 Books & ✏️ Stationery</h1>
+    <p>Choose your book and start learning today.</p>
+  </header>
+
+  <!-- Products Section -->
+  <section class="products">
+    <!-- Notebook -->
+    <div class="product-card">
+      <img src="notebook.jpg" alt="Notebook"/>
+      <h3>Notebook</h3>
+      <p>High-quality ruled notebook for daily study.</p>
+      <div class="product-actions">
+        <button class="view-btn">View</button>
+        <button class="buy-btn">Buy</button>
+      </div>
+    </div>
+
+    <!-- Maths NCERT -->
+    <div class="product-card">
+      <img src="mathbook.jpg" alt="Math Books"/>
+      <h3>NCERT Mathematics (Class 8–12)</h3>
+      <p>Complete set of Maths books for Classes 8,9,10,11,12.</p>
+      <div class="product-actions">
+        <button class="view-btn">View</button>
+        <button class="buy-btn">Buy</button>
+      </div>
+    </div>
+
+    <!-- Science NCERT -->
+    <div class="product-card">
+      <img src="sciencebook.jpg" alt="Science Book"/>
+      <h3>NCERT Science (Class 8–10)</h3>
+      <p>Concept-based learning with diagrams and examples.</p>
+      <div class="product-actions">
+        <button class="view-btn">View</button>
+        <button class="buy-btn">Buy</button>
+      </div>
+    </div>
+
+    <!-- English NCERT -->
+    <div class="product-card">
+      <img src="english.jpg" alt="English Book"/>
+      <h3>NCERT English (Class 8–12)</h3>
+      <p>Grammar, comprehension, and writing practice for classes 8–12.</p>
+      <div class="product-actions">
+        <button class="view-btn">View</button>
+        <button class="buy-btn">Buy</button>
+      </div>
+    </div>
+
+    <!-- Social Studies -->
+    <div class="product-card">
+      <img src="social study.png" alt="Social Studies"/>
+      <h3>NCERT Social Studies (Class 8–10)</h3>
+      <p>History, Civics & Geography combined in one set.</p>
+      <div class="product-actions">
+        <button class="view-btn">View</button>
+        <button class="buy-btn">Buy</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Study Kit. All Rights Reserved.</p>
+  </footer>
+<script>
+// --- Simple Cart System using localStorage ---
+
+// Step 1: Attach event listeners to all Buy buttons
+document.querySelectorAll('.buy-btn').forEach((button) => {
+  button.addEventListener('click', (event) => {
+    const productCard = event.target.closest('.product-card');
+    const productName = productCard.querySelector('h3').innerText;
+    const productPrice = getPrice(productName);
+    const productImage = productCard.querySelector('img').getAttribute('src');
+
+    // Step 2: Get existing cart or create new one
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Step 3: Check if product already exists in cart
+    const existingItem = cart.find(item => item.name === productName);
+    if (existingItem) {
+      existingItem.quantity += 1; // increment if already added
+    } else {
+      cart.push({ name: productName, price: productPrice, quantity: 1, image: productImage });
+    }
+
+    // Step 4: Save back to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    // Step 5: Give quick confirmation
+    alert(`${productName} added to cart ✅`);
+  });
+});
+
+// Helper Function — Assign prices manually for demo
+function getPrice(name) {
+  if (name.includes("Notebook")) return 60;
+  if (name.includes("Mathematics")) return 450;
+  if (name.includes("Science")) return 400;
+  if (name.includes("English")) return 380;
+  if (name.includes("Social")) return 420;
+  return 100; // default price
+}
+</script>
+<!-- --- Cart Buttons Section --- -->
+<section class="cart-controls" style="text-align:center; margin:40px 0;">
+  <button id="viewCartBtn" style="padding:12px 25px; font-size:16px; border:none; border-radius:8px; background-color:#6200EA; color:white; cursor:pointer;">
+    🛒 View Cart
+  </button>
+  <button id="clearCartBtn" style="padding:12px 25px; font-size:16px; border:none; border-radius:8px; background-color:#f44336; color:white; cursor:pointer; margin-left:15px;">
+    ❌ Clear Cart
+  </button>
+</section>
+
+<script>
+// --- Simple Cart System using localStorage ---
+
+document.querySelectorAll('.buy-btn').forEach((button) => {
+  button.addEventListener('click', (event) => {
+    const productCard = event.target.closest('.product-card');
+    const productName = productCard.querySelector('h3').innerText;
+    const productPrice = getPrice(productName);
+    const productImage = productCard.querySelector('img').getAttribute('src');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    const existingItem = cart.find(item => item.name === productName);
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({ name: productName, price: productPrice, quantity: 1, image: productImage });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    alert(`${productName} added to cart 🛒`);
+  });
+});
+
+// Assign demo prices
+function getPrice(name) {
+  if (name.includes("Notebook")) return 60;
+  if (name.includes("Mathematics")) return 450;
+  if (name.includes("Science")) return 400;
+  if (name.includes("English")) return 380;
+  if (name.includes("Social")) return 420;
+  return 100;
+}
+
+// View Cart Button → Redirect to cart.html
+document.getElementById('viewCartBtn').addEventListener('click', () => {
+  window.location.href = "cart.html";
+});
+
+// Clear Cart Button → Remove everything
+document.getElementById('clearCartBtn').addEventListener('click', () => {
+  localStorage.removeItem('cart');
+  alert("🧹 Cart cleared!");
+});
+</script>
+
+</body>
+</html>

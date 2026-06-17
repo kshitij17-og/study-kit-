@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Kit - Free Courses</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f9fafc;
+    }
+    .navbar {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-size: 1.5rem;
+      color: blueviolet;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* Course Section */
+    .courses {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .courses h1 {
+      text-align: center;
+      color: blueviolet;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .course-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .course-card:hover {
+      transform: translateY(-5px);
+    }
+    .course-card iframe {
+      width: 100%;
+      height: 180px;
+      border: none;
+    }
+    .course-card h3 {
+      color: #333;
+      margin: 15px;
+    }
+    .course-card p {
+      color: #666;
+      margin: 0 15px 15px;
+      font-size: 0.95rem;
+    }
+
+    .back-btn {
+      display: block;
+      margin: 30px auto;
+      background: blueviolet;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .back-btn:hover {
+      background: #6f34e7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Study Kit 🎓</a>
+    <ul class="nav-menu">
+      <li><a href="books.html">Books</a></li>
+      <li><a href="courses.html" style="color:blueviolet; font-weight:bold;">Courses</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="login.html">Log In</a></li>
+    </ul>
+  </nav>
+
+  <!-- Courses Section -->
+  <section class="courses">
+    <h1>🎥 Free Courses by Study Kit</h1>
+    <p style="text-align:center; max-width:700px; margin:auto; color:#555;">
+      Explore our handpicked free YouTube lectures and study resources designed to make learning easy and accessible for every student.
+    </p>
+    <br/>
+
+    <div class="course-grid">
+      <!-- Course 1 -->
+      <div class="course-card">
+        <iframe src="https://www.youtube.com/embed/2vJ2fKVxGDk" allowfullscreen></iframe>
+        <h3>📘 Mathematics – Algebra Basics</h3>
+        <p>Learn fundamental algebra concepts including equations, variables, and expressions with easy step-by-step explanations.</p>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-card">
+        <iframe src="https://www.youtube.com/embed/7H4iR6y8INg" allowfullscreen></iframe>
+        <h3>🔬 Physics – Laws of Motion</h3>
+        <p>Understand Newton’s laws of motion through simple animations and real-life examples for clear conceptual clarity.</p>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="course-card">
+        <iframe src="https://www.youtube.com/embed/qnKXqv5Oa9E" allowfullscreen></iframe>
+        <h3>🧪 Chemistry – Periodic Table Overview</h3>
+        <p>Get an overview of the periodic table, element groups, and periodic trends explained in an easy-to-understand manner.</p>
+      </div>
+
+      <!-- Course 4 -->
+      <div class="course-card">
+        <iframe src="https://www.youtube.com/embed/zOjov-2OZ0E" allowfullscreen></iframe>
+        <h3>💻 Programming – Introduction to Python</h3>
+        <p>Kickstart your coding journey with Python basics, syntax, and beginner projects to build your logic and problem-solving skills.</p>
+      </div>
+
+      <!-- Course 5 -->
+      <div class="course-card">
+        <iframe src="https://www.youtube.com/embed/E2nVwW3HAbQ" allowfullscreen></iframe>
+        <h3>📚 English – Grammar Essentials</h3>
+        <p>Improve your English grammar with easy video tutorials covering tenses, parts of speech, and sentence correction.</p>
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅️ Back to Home</button>
+  </section>
+
+  <footer class="footer" style="text-align:center; padding:15px; background:#fff; border-top:1px solid #ddd;">
+    © 2025 Study Kit. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

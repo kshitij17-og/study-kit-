@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart - Study Kit</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .cart-page {
+      padding-top: 120px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #6200EA;
+      color: white;
+    }
+    td img {
+      width: 80px;
+      height: auto;
+      border-radius: 8px;
+    }
+    .qty-btn {
+      background: #6200EA;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .remove-btn {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .total-section {
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+      color: #4A148C;
+    }
+    .checkout-form {
+      background: #f7f3ff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .checkout-form h3 {
+      color: #4A148C;
+      margin-bottom: 15px;
+    }
+    .checkout-form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .checkout-form button {
+      background: #6200EA;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 50px;
+      color: #666;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Study Kit 🎓</a>
+      <ul class="nav-menu">
+        <li><a href="book.html">Books</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="login.html" class="login-btn">Log In</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cart Section -->
+  <section class="cart-page">
+    <h1 style="text-align:center; color:#4A148C;">🛒 Your Shopping Cart</h1>
+    <div id="cartContainer"></div>
+
+    <!-- Fake Checkout Form -->
+    <div class="checkout-form" id="checkoutForm" style="display:none;">
+      <h3>🧾 Billing Details</h3>
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="text" id="address" placeholder="Shipping Address" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="number" id="phone" placeholder="Phone Number" required>
+      <button id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Study Kit. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+  // Load cart data
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const container = document.getElementById("cartContainer");
+  const checkoutForm = document.getElementById("checkoutForm");
+
+  function renderCart() {
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="empty-cart">Your cart is empty 🛍️<br><br><a href='book.html' style='color:#6200EA;text-decoration:none;font-weight:bold;'>Continue Shopping</a></div>`;
+      checkoutForm.style.display = "none";
+      return;
+    }
+
+    let table = `
+      <table>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Price (₹)</th>
+          <th>Quantity</th>
+          <th>Subtotal (₹)</th>
+          <th>Action</th>
+        </tr>
+    `;
+
+    let total = 0;
+    cart.forEach((item, index) => {
+      let subtotal = item.price * item.quantity;
+      total += subtotal;
+      table += `
+        <tr>
+          <td><img src="${item.image}" alt="${item.name}"></td>
+          <td>${item.name}</td>
+          <td>${item.price}</td>
+          <td>
+            <button class="qty-btn" onclick="updateQty(${index}, -1)">−</button>
+            ${item.quantity}
+            <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+          </td>
+          <td>${subtotal}</td>
+          <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+        </tr>
+      `;
+    });
+
+    table += `</table>
+      <div class="total-section">Total: ₹${total}</div>
+    `;
+    container.innerHTML = table;
+    checkoutForm.style.display = "block";
+  }
+
+  function updateQty(index, change) {
+    cart[index].quantity += change;
+    if (cart[index].quantity <= 0) cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  document.getElementById("checkoutBtn").addEventListener("click", () => {
+    if (cart.length === 0) return alert("Your cart is empty!");
+    alert("✅ Order placed successfully! (Demo Checkout)\nThank you for shopping with Study Kit 🎓");
+    localStorage.removeItem("cart");
+    window.location.href = "index.html";
+  });
+
+  renderCart();
+  </script>
+</body>
+</html>

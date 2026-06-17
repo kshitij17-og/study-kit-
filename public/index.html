@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Kit - The Future of Learning</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Study Kit 🎓</a>
+      <ul class="nav-menu">
+        <li><a href="courses.html">Studykit courses</a></li>
+        <li><a href="#about">About</a></li>
+        <a href="login.html" class="login-btn">Log In</a>
+
+        
+      </ul>
+      <button id="logoutBtn" style="color: blueviolet;">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-headline">Master Any Subject, Anytime, Anywhere</h1>
+        <p class="hero-subheadline">
+          Join thousands of students from Vasai-Virar and beyond who are acing their exams with our interactive lessons and personalized learning paths.
+        </p>
+        <a href="book.html" class="cta-button">🚀 Start Your Free Trial</a>
+      </div>
+      <div class="hero-image-container">
+        <img src="boy-studying-with-book_113065-238.jpg" alt="Student learning online"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title">Everything You Need to Succeed</h2>
+    <div class="features-container">
+      <div class="feature-card">
+        <h3>📊 Interactive Dashboard</h3>
+        <p>Track your progress in real-time and improve your strengths efficiently.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🏆 Gamified Quizzes</h3>
+        <p>Earn points, badges, and compete with friends to make learning fun.</p>
+      </div>
+      <div class="feature-card">
+        <h3>👩‍🏫 Expert Tutors</h3>
+        <p>Get your doubts cleared instantly with the help of experienced educators.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="vision-mission">
+    <h2 class="section-title">🌍 Our Vision & Mission</h2>
+    <p><strong>Vision:</strong> To revolutionize education by making learning accessible, engaging, and personalized for every student.</p>
+    <p><strong>Mission:</strong> Empower students with the right tools, resources, and guidance so they can learn smarter, achieve better results, and enjoy the process of studying.</p>
+  </section>
+
+  <!-- Team Members -->
+  <section class="team" id="about">
+    <h2 class="section-title">👨‍👩‍👧‍👦 Meet Our Team</h2>
+    <div class="team-container">
+      <div class="team-member"><h3>Jeet Gawad</h3><p>Frontend Development</p></div>
+      <div class="team-member"><h3>Nirja Chorghe</h3><p>Design & Layout</p></div>
+      <div class="team-member"><h3>Mihika Chaudhari</h3><p>Backend Development</p></div>
+      <div class="team-member"><h3>Kshitij Atalkar</h3><p>Marketing & Outreach</p></div>
+      <div class="team-member"><h3>Mihir Chaudhari</h3><p>Content & Documentation</p></div>
+    </div>
+  </section>
+
+  <!-- Product Timeline -->
+  <section class="timeline">
+    <h2 class="section-title">📅 Our Product Timeline</h2>
+    <ul>
+      <li><strong>Phase 1 (Completed):</strong> Basic website with books and stationery section.</li>
+      <li><strong>Phase 2 (Ongoing):</strong> Adding interactive courses, quizzes, and student dashboards.</li>
+      <li><strong>Phase 3 (Upcoming):</strong> AI-powered personalized learning recommendations.</li>
+      <li><strong>Phase 4 (Future):</strong> Mobile app for Android & iOS with offline access.</li>
+    </ul>
+  </section>
+
+  <!-- Why Us Section -->
+  <section class="why-us">
+    <h2 class="section-title">⚡ Why Choose Study Kit?</h2>
+    <ul>
+      <li>✅ Affordable compared to other e-learning platforms</li>
+      <li>✅ Gamified learning to keep students motivated</li>
+      <li>✅ Localized content for Indian students</li>
+      <li>✅ Easy-to-use interface for all age groups</li>
+      <li>✅ Dedicated 24/7 customer support</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <h2 class="section-title">📞 Contact Us</h2>
+    <p><strong>Customer Care Number:</strong> +91-9322099371</p>
+    <p><strong>Email:</strong> support@studykit.com</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Study Kit. All Rights Reserved.</p>
+  </footer>
+
+<script type="module">
+  import { auth } from "./script/firebaseConfig.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "login.html";
+    } else {
+      console.log("Logged in as:", user.email);
+      logoutBtn.style.display = "inline-block";
+    }
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    await signOut(auth);
+    alert("Logged out!");
+    window.location.href = "login.html";
+  });
+</script>
+
+
+
+
+
+</body>
+</html>
